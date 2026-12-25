@@ -334,6 +334,7 @@ function collect(pages, comma, refYear) {
     let pending = [];
     let curDate = null;
     let headerSeen = false;
+    const pageStart = rows.length;
     for (let i = rows.length - 1; i >= 0 && !curDate; i--) curDate = rows[i].date;
 
     const chain = (from, list) => {
@@ -356,6 +357,8 @@ function collect(pages, comma, refYear) {
       const header = findHeader(lines, i);
       if (header) {
         flush();
+        // Anything read above the first table was a summary box, not transactions.
+        if (!cols) rows.push(...rows.splice(pageStart).filter((r) => r.opening != null));
         cols = header.cols;
         prev = lead = null;
         headerSeen = true;
@@ -453,8 +456,9 @@ function collect(pages, comma, refYear) {
     flush();
   }
   for (const h of heads) {
-    if (forward) rows[h.row].before.unshift(...h.texts);
-    else if (h.prevRow >= 0 && rows[h.prevRow].after) rows[h.prevRow].after.push(...h.texts);
+    const before = rows[h.prevRow]?.after;
+    if (forward || !before) rows[h.row].before.unshift(...h.texts);
+    else before.push(...h.texts);
   }
   return { rows, closing };
 }

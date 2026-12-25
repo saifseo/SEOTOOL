@@ -95,7 +95,16 @@ def european():  # Decimal commas, no header row, signed amounts
     row(c, 115, [(40, "14.02.2025"), (120, "GEHALT ACME GMBH"), (480, "+2.500,00", 1), (560, "4.445,70", 1)])
     c.save()
 
+def summary_box():  # Address and totals beside each other above the table, like Monzo
+    c = new("summary_box.pdf")
+    row(c, 40, [(560, "01/05/2025 - 31/05/2025", 1)])
+    row(c, 60, [(40, "Jo Example"), (560, "£0.00", 1)]); row(c, 75, [(560, "Total outgoings", 1)]); row(c, 68, [(560, "-£20.00", 1)])
+    row(c, 120, [(40, "Date"), (120, "Description"), (460, "(GBP) Amount", 1), (560, "(GBP) Balance", 1)])
+    row(c, 135, [(120, "Sam Sample (Bank Transfer)")]); row(c, 140, [(40, "09/05/2025"), (460, "-20.00", 1), (560, "5.00", 1)]); row(c, 145, [(120, "Reference: lunch")])
+    row(c, 165, [(40, "08/05/2025"), (120, "TESCO"), (460, "-5.00", 1), (560, "25.00", 1)])
+    c.save()
+
 def scanned():
     c = new("scanned.pdf"); c.rect(50, 50, 400, 600, fill=1); c.save()
 
-for f in (debit_credit, uk_grouped, us_sections, newest_first, credit_card, european, scanned): f()
+for f in (debit_credit, uk_grouped, us_sections, newest_first, credit_card, european, summary_box, scanned): f()

@@ -76,6 +76,13 @@ test('decimal commas without a header', async () => {
   ]);
 });
 
+test('summary box above the table is not a transaction', async () => {
+  assert.deepEqual(rows(await parse('summary_box')), [
+    ['2025-05-08', 'TESCO', -5],
+    ['2025-05-09', 'Sam Sample (Bank Transfer) Reference: lunch', -20],
+  ]);
+});
+
 test('scanned statement is reported, not silently empty', async () => {
   assert.equal((await parse('scanned')).reason, 'scanned');
 });
