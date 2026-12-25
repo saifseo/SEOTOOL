@@ -16,6 +16,10 @@ Upload bank statements as PDFs. The app reads the transactions, sorts them into 
 
 **Limits:** scanned or photographed statements cannot be read (there is no OCR). A bank with an unusual layout may need a change in `src/parser.js`.
 
+## Keeping records in Google Drive
+
+Send Claude Code a PDF statement in this project. It adds the transactions to the `Money Manager records` Google Sheet and files the PDF in Drive, following `CLAUDE.md`. This is separate from the browser app: the two do not share data, and statements sent this way are read by Claude.
+
 ## Development
 
 ```
